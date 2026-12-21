@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { CatalogShift } from "./AnalyticsStudies";
 import { useLang } from "./i18n";
 import { NetflixCatalogVisuals } from "./NetflixCatalogVisuals";
 import {
@@ -11,7 +12,7 @@ import {
 } from "./netflixCatalogData";
 
 export function NetflixCatalogProject() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [open, setOpen] = useState(false);
   const openerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -173,6 +174,7 @@ export function NetflixCatalogProject() {
                   <p className="mt-3 max-w-4xl text-base leading-7 text-[#333]">{t("netflix_my_work")}</p>
                 </section>
 
+                <CatalogShift zh={lang === "zh"} />
                 <NetflixCatalogVisuals />
 
                 <section aria-labelledby="netflix-interpretation-heading" className="grid grid-cols-1 gap-6 border-t border-black/10 pt-7 md:grid-cols-2">
