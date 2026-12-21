@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Linkedin, Mail } from "lucide-react";
 import { useLang } from "./i18n";
 import { MenuAutomationCaseStudy } from "./MenuAutomationCaseStudy";
+import { DiningStudy } from "./AnalyticsStudies";
 import { NetflixCatalogProject } from "./NetflixCatalogProject";
 import { CommenceCoverIllustration, ConcertQueenCoverIllustration } from "./ProjectCoverIllustrations";
 
@@ -26,6 +27,7 @@ const RATIO_THRESHOLDS = Array.from({ length: 101 }, (_, i) => i / 100);
 const BUILD_PROJECTS = [
   { id: "stagesignal", group: "academic" },
   { id: "netflix", group: "academic" },
+  { id: "cornell-dining", group: "academic" },
   { id: "commence", group: "vibe" },
   { id: "concert-queen", group: "vibe" },
 ] as const;
@@ -1030,6 +1032,7 @@ function Writing({ mode }: { mode: 'automation' | 'builds' }) {
           </AnimatePresence>
 
           <NetflixCatalogProject />
+          <DiningStudy zh={lang === "zh"} />
 
             </div>
           </section>
